@@ -16,7 +16,7 @@ h2. Additional topics
 * "Step-by-step explanation of progressive enhancement":https://github.com/xing/wysihtml5/wiki/Progressive-Enhancement
 * "Security in wysihtml5":https://github.com/xing/wysihtml5/wiki/Security
 * "Neat extras":https://github.com/xing/wysihtml5/wiki/Neat-Extras
-* "Changelog":https://github.com/xing/wysihtml5/blob/master/CHANGELOG.textile
+* "Changelog":https://github.com/edicy/wysihtml5/blob/master/CHANGELOG.textile
 
 h2. Demos
 
