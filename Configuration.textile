@@ -10,8 +10,13 @@ new wysihtml5.Editor("textarea-id", { // Could also pass a DOM node instead of a
     style:                true,
     // Id of the toolbar element or DOM node, pass false value if you don't want any toolbar logic
     toolbar:              undef,
+    // Whether toolbar is displayed after init by script automatically.
+    // Can be set to false if toolobar is set to display only on editable area focus
+    showToolbarAfterInit: true,
     // Whether urls, entered by the user should automatically become clickable-links
     autoLink:             true,
+    // Includes table editing events and cell selection tracking 
+    handleTables:         true,
     // Object which includes parser rules to apply when html gets inserted via copy & paste
     // See parser_rules/*.js for examples
     parserRules:          { tags: { br: {}, span: {}, div: {}, p: {} }, classes: {} },
@@ -20,6 +25,8 @@ new wysihtml5.Editor("textarea-id", { // Could also pass a DOM node instead of a
     // Class name which should be set on the contentEditable element in the created sandbox iframe, can be styled via the 'stylesheets' option
     composerClassName:    "wysihtml5-editor",
     // Class name to add to the body when the wysihtml5 editor is supported
+    // Whether to use div instead of secure iframe. Will be set true automatically if initiated on div instead of textarea
+    contentEditableMode: false,
     bodyClassName:        "wysihtml5-supported",
     // By default wysihtml5 will insert a <br> for line breaks, set this to false to use <p>
     useLineBreaks:        true,
@@ -30,6 +37,11 @@ new wysihtml5.Editor("textarea-id", { // Could also pass a DOM node instead of a
     // Whether the rich text editor should be rendered on touch devices (wysihtml5 >= 0.3.0 comes with basic support for iOS 5)
     supportTouchDevices:  true,
     // Whether senseless <span> elements (empty or without attributes) should be removed/replaced with their content
-    cleanUp:              true
+    cleanUp:              true,
+    // Classname of container that editor should not touch and pass through
+    // Pass false to disable 
+    uneditableContainerClassname: "wysihtml5-uneditable-container",
+    // Guess what this does?
+    xingAlert: false
 });
 ```
