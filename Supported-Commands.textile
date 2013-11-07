@@ -28,6 +28,38 @@ Below is a full list of formatting commands supported by wysihtml5.
 * "underline":#underline
 * "undo":#undo
 
+h2. addTableCells <a name="addTableCells"></a>
+
+When a table cell is selected then adds a row or column to table
+If table cells selected can be tracked with two following events:
+```
+editorInstance.on("tableselect", function() {});
+editorInstance.on("tableunselect", function() {});
+```
+
+*Toolbar elements:
+```
+<!-- adds a row above selected cell -->
+<a data-wysihtml5-command="addTableCells" data-wysihtml5-command-value="above">row-before</a>
+
+<!-- adds a row below selected cell -->
+<a data-wysihtml5-command="addTableCells" data-wysihtml5-command-value="below">row-after</a>
+
+<!-- adds a cloumn before selected cell -->
+<a data-wysihtml5-command="addTableCells" data-wysihtml5-command-value="before">col-before</a>
+
+<!-- adds a cloumn after selected cell -->
+<a data-wysihtml5-command="addTableCells" data-wysihtml5-command-value="after">col-after</a>
+```
+
+* Trigger via JavaScript:
+```javascript
+editorInstance.composer.commands.exec("addTableCells", "above");
+editorInstance.composer.commands.exec("addTableCells", "below");
+editorInstance.composer.commands.exec("addTableCells", "before");
+editorInstance.composer.commands.exec("addTableCells", "after");
+```
+
 h2. bold <a name="bold"></a>
 
 * Generated markup:
