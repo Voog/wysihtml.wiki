@@ -31,14 +31,15 @@ Below is a full list of formatting commands supported by wysihtml5.
 h2. addTableCells <a name="addTableCells"></a>
 
 When a table cell is selected then adds a row or column to table
-If table cells selected can be tracked with two following events:
+
+If table cells selection is active can be tracked with two following events:
 ```
 editorInstance.on("tableselect", function() {});
 editorInstance.on("tableunselect", function() {});
 ```
 
-*Toolbar elements:
-```
+* Toolbar elements:
+```html
 <!-- adds a row above selected cell -->
 <a data-wysihtml5-command="addTableCells" data-wysihtml5-command-value="above">row-before</a>
 
@@ -58,6 +59,62 @@ editorInstance.composer.commands.exec("addTableCells", "above");
 editorInstance.composer.commands.exec("addTableCells", "below");
 editorInstance.composer.commands.exec("addTableCells", "before");
 editorInstance.composer.commands.exec("addTableCells", "after");
+```
+
+h2. bgColorStyle <a name="bgColorStyle"></a>
+
+Sets/unsets text background color with style attribute. Calling allready set background value on element removes styling.
+
+* Generated markup:
+```html
+<span style="background-color:rgba(255,0,0)">text</span>
+```
+
+* Toolbar element
+```html
+<a data-wysihtml5-command="bgColorStyle">BG-Color</a>
+<div data-wysihtml5-dialog="bgColorStyle" style="display: none;">
+  Color: rgb(
+    <input type="text" data-wysihtml5-dialog-field="red" style="width: 30px;" value="0" />,
+    <input type="text" data-wysihtml5-dialog-field="green" style="width: 30px;" value="0" />,
+    <input type="text" data-wysihtml5-dialog-field="blue" style="width: 30px;" value="0" />
+  )<br/>
+  <a data-wysihtml5-dialog-action="save">OK</a>&nbsp;<a data-wysihtml5-dialog-action="cancel">Cancel</a>
+</div>
+```
+
+* Required parser rules:
+```javascript
+var wysihtml5ParserRules = {
+  "type_definitions": {
+      "text_bg_color_object": {
+        "styles": {
+          "background-color": true
+        }
+      },
+  },
+  
+  tags: {
+    "span": {
+        "one_of_type": {
+            "text_color_object": 1
+        },
+        "keep_styles": {
+            "backgroundColor": 1
+        },
+        "remove_action": "unwrap"
+    }
+  }
+};
+```
+
+* Trigger via JavaScript:
+```javascript
+editorInstance.composer.commands.exec("bgColorStyle", {
+  "red": 255,
+  "green": 0,
+  "blue": 0,
+});
 ```
 
 h2. bold <a name="bold"></a>
