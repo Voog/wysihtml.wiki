@@ -4,22 +4,22 @@ h2. Introduction
 
 wysihtml5 is an open source rich text editor based on HTML5 technology and the progressive-enhancement approach. It uses a sophisticated security concept and aims to generate fully valid HTML5 markup by preventing unmaintainable tag soups and inline styles.
 
-* "Getting Started":https://github.com/xing/wysihtml5/wiki/Getting-Started
-* "Configuration":https://github.com/xing/wysihtml5/wiki/Configuration
-* "Commands":https://github.com/xing/wysihtml5/wiki/Supported-Commands
-* "Events":https://github.com/xing/wysihtml5/wiki/Events
-* "Plugins":https://github.com/xing/wysihtml5/wiki/Plugins
-* "How to compile, test, and contribute":https://github.com/xing/wysihtml5/wiki/Contribute
+* "Getting Started":https://github.com/edicy/wysihtml5/wiki/Getting-Started
+* "Configuration":https://github.com/edicy/wysihtml5/wiki/Configuration
+* "Commands":https://github.com/edicy/wysihtml5/wiki/Supported-Commands
+* "Events":https://github.com/edicy/wysihtml5/wiki/Events
+* "Plugins":https://github.com/edicy/wysihtml5/wiki/Plugins
+* "How to compile, test, and contribute":https://github.com/edicy/wysihtml5/wiki/Contribute
 
 h2. Additional topics
 
-* "Step-by-step explanation of progressive enhancement":https://github.com/xing/wysihtml5/wiki/Progressive-Enhancement
-* "Security in wysihtml5":https://github.com/xing/wysihtml5/wiki/Security
-* "Neat extras":https://github.com/xing/wysihtml5/wiki/Neat-Extras
+* "Step-by-step explanation of progressive enhancement":https://github.com/edicy/wysihtml5/wiki/Progressive-Enhancement
+* "Security in wysihtml5":https://github.com/edicy/wysihtml5/wiki/Security
+* "Neat extras":https://github.com/edicy/wysihtml5/wiki/Neat-Extras
 * "Changelog":https://github.com/edicy/wysihtml5/blob/master/CHANGELOG.textile
 
 h2. Demos
 
-* "Simple demo":http://xing.github.com/wysihtml5/examples/simple.html
-* "Advanced demo":http://xing.github.com/wysihtml5/examples/advanced.html
-* "Editable GitHub page":http://xing.github.com/wysihtml5
+* "Simple demo":http://edicy.github.com/wysihtml5/examples/simple.html
+* "Advanced demo":http://edicy.github.com/wysihtml5/examples/advanced.html
+* "Editable GitHub page":http://edicy.github.com/wysihtml5
