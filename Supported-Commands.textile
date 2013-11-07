@@ -774,6 +774,21 @@ editorInstance.on("interaction", function() {
 ```
 * "Source code":https://github.com/edicy/wysihtml5/blob/master/src/commands/mergeTableCells.js
 
+h2. redo <a name="redo"></a>
+
+Calls redo
+
+* Toolbar element:
+```html
+<a data-wysihtml5-command="undo">redo</a>
+```
+
+* Trigger via JavaScript:
+```javascript
+editorInstance.composer.commands.exec("redo");
+```
+* "Source code":https://github.com/edicy/wysihtml5/blob/master/src/commands/redo.js
+
 h2. underline <a name="underline"></a>
 
 * Generated markup:
@@ -797,3 +812,18 @@ var wysihtml5ParserRules = {
 editorInstance.composer.commands.exec("underline");
 ```
 * "Source code":https://github.com/edicy/wysihtml5/blob/master/src/commands/underline.js
+
+h2. undo <a name="undo"></a>
+
+Calls undo
+
+* Toolbar element:
+```html
+<a data-wysihtml5-command="undo">undo</a>
+```
+
+* Trigger via JavaScript:
+```javascript
+editorInstance.composer.commands.exec("undo");
+```
+* "Source code":https://github.com/edicy/wysihtml5/blob/master/src/commands/undo.js
