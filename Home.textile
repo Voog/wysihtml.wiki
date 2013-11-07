@@ -1,8 +1,8 @@
-h1. wysihtml5 community wiki
+h1. wysihtml5x community wiki
 
 h2. Introduction
 
-wysihtml5 is an open source rich text editor based on HTML5 technology and the progressive-enhancement approach. It uses a sophisticated security concept and aims to generate fully valid HTML5 markup by preventing unmaintainable tag soups and inline styles.
+wysihtml5x is an extended and less strict approach on xing/wysihtml5 open source rich text editor based on HTML5 technology. The code is completely library agnostic: No jQuery, Prototype or similar is required.
 
 * "Getting Started":https://github.com/edicy/wysihtml5/wiki/Getting-Started
 * "Configuration":https://github.com/edicy/wysihtml5/wiki/Configuration
