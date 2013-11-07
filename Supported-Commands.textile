@@ -2,10 +2,15 @@ h1. Supported Commands
 
 Below is a full list of formatting commands supported by wysihtml5.
 
+* "addTableCells":#addTableCells
+* "bgColorStyle":#bgColorStyle
 * "bold":#bold
 * "createLink":#createLink
+* "createTable":#createTable
+* "deleteTableCells":#deleteTableCells
 * "fontSize":#fontSize
 * "foreColor":#foreColor
+* "foreColorStyle":#foreColorStyle
 * "formatBlock":#formatBlock
 * "formatInline":#formatInline
 * "insertHTML":#insertHTML
@@ -15,9 +20,13 @@ Below is a full list of formatting commands supported by wysihtml5.
 * "insertUnorderedList":#insertUnorderedList
 * "italic":#italic
 * "justifyCenter":#justifyCenter
+* "justifyFull":#justifyFull
 * "justifyLeft":#justifyLeft
 * "justifyRight":#justifyRight
+* "mergeTableCells":#mergeTableCells
+* "redo":#redo
 * "underline":#underline
+* "undo":#undo
 
 h2. bold <a name="bold"></a>
 
