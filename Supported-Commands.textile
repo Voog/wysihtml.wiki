@@ -99,7 +99,7 @@ var wysihtml5ParserRules = {
   tags: {
     "span": {
         "one_of_type": {
-            "text_color_object": 1
+            "text_bg_color_object": 1
         },
         "keep_styles": {
             "backgroundColor": 1
@@ -365,6 +365,64 @@ var wysihtml5ParserRules = {
 editorInstance.composer.commands.exec("foreColor", "blue");
 ```
 * "Source code":https://github.com/edicy/wysihtml5/blob/master/src/commands/foreColor.js
+
+h2. foreColorStyle <a name="foreColorStyle"></a>
+
+Sets/unsets text color with style attribute. Calling allready set color value on element removes styling.
+
+* Generated markup:
+```html
+<span style="color:rgba(255,0,0)">text</span>
+```
+
+* Toolbar element
+```html
+<a data-wysihtml5-command="foreColorStyle">BG-Color</a>
+<div data-wysihtml5-dialog="foreColorStyle" style="display: none;">
+  Color: rgb(
+    <input type="text" data-wysihtml5-dialog-field="red" style="width: 30px;" value="0" />,
+    <input type="text" data-wysihtml5-dialog-field="green" style="width: 30px;" value="0" />,
+    <input type="text" data-wysihtml5-dialog-field="blue" style="width: 30px;" value="0" />
+  )<br/>
+  <a data-wysihtml5-dialog-action="save">OK</a>&nbsp;<a data-wysihtml5-dialog-action="cancel">Cancel</a>
+</div>
+```
+
+* Required parser rules:
+```javascript
+var wysihtml5ParserRules = {
+  "type_definitions": {
+      "text_color_object": {
+        "styles": {
+          "color": true
+        }
+      },
+  },
+  
+  tags: {
+    "span": {
+        "one_of_type": {
+            "text_color_object": 1
+        },
+        "keep_styles": {
+            "color": 1
+        },
+        "remove_action": "unwrap"
+    }
+  }
+};
+```
+
+* Trigger via JavaScript:
+```javascript
+editorInstance.composer.commands.exec("foreColorStyle", {
+  "red": 255,
+  "green": 0,
+  "blue": 0,
+});
+```
+
+* "Source code":https://github.com/edicy/wysihtml5/blob/master/src/commands/foreColorStyle.js
 
 h2. formatBlock <a name="formatBlock"></a>
 
@@ -670,6 +728,51 @@ var wysihtml5ParserRules = {
 editorInstance.composer.commands.exec("justifyRight");
 ```
 * "Source code":https://github.com/edicy/wysihtml5/blob/master/src/commands/justifyRight.js
+
+h2. mergeTableCells <a name="mergeTableCells"></a>
+
+When table cells are selected then merges selected cells to one.
+If action is executed on allredy merged cell, cell is unmerged
+
+* Whether table cells selection is active can be tracked with following events:
+```
+editorInstance.on("tableselect", function() {});
+editorInstance.on("tableunselect", function() {});
+```
+
+* Toolbar element:
+```html
+<a data-wysihtml5-command="mergeTableCells">Merge</a>
+```
+* Required parser rules:
+```javascript
+var wysihtml5ParserRules = {
+  tags: {
+    "table": {},
+    "td": {
+        "check_attributes": {
+            "rowspan": "numbers",
+            "colspan": "numbers"
+        }
+    },
+    "tr": {},
+    "tbody": {}
+  }
+};
+```
+
+* Trigger via JavaScript:
+```javascript
+editorInstance.composer.commands.exec("mergeTableCells");
+
+// cell selection status is merged can be tracked:
+editorInstance.on("interaction", function() {
+  if (composer.commands.state('mergeTableCells')) {
+    // selection on merged cell
+  }
+});
+```
+* "Source code":https://github.com/edicy/wysihtml5/blob/master/src/commands/mergeTableCells.js
 
 h2. underline <a name="underline"></a>
 
