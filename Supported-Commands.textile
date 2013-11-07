@@ -32,7 +32,7 @@ h2. addTableCells <a name="addTableCells"></a>
 
 When a table cell is selected then adds a row or column to table
 
-If table cells selection is active can be tracked with two following events:
+* If table cells selection is active can be tracked with two following events:
 ```
 editorInstance.on("tableselect", function() {});
 editorInstance.on("tableunselect", function() {});
@@ -60,6 +60,8 @@ editorInstance.composer.commands.exec("addTableCells", "below");
 editorInstance.composer.commands.exec("addTableCells", "before");
 editorInstance.composer.commands.exec("addTableCells", "after");
 ```
+
+* "Source code":https://github.com/edicy/wysihtml5/blob/master/src/commands/addTableCells.js
 
 h2. bgColorStyle <a name="bgColorStyle"></a>
 
@@ -117,6 +119,8 @@ editorInstance.composer.commands.exec("bgColorStyle", {
 });
 ```
 
+* "Source code":https://github.com/edicy/wysihtml5/blob/master/src/commands/bgColorStyle.js
+
 h2. bold <a name="bold"></a>
 
 * Generated markup:
@@ -141,7 +145,7 @@ var wysihtml5ParserRules = {
 ```javascript
 editorInstance.composer.commands.exec("bold");
 ```
-* "Source code":https://github.com/xing/wysihtml5/blob/master/src/commands/bold.js
+* "Source code":https://github.com/edicy/wysihtml5/blob/master/src/commands/bold.js
 
 h2. createLink <a name="createLink"></a>
 
@@ -185,7 +189,59 @@ var wysihtml5ParserRules = {
 ```javascript
 editorInstance.composer.commands.exec("createLink", { href: "http://google.com", target: "_blank", rel: "nofollow", text: "Google" });
 ```
-* "Source code":https://github.com/xing/wysihtml5/blob/master/src/commands/createLink.js
+* "Source code":https://github.com/edicy/wysihtml5/blob/master/src/commands/createLink.js
+
+h2. createTable <a name="createTable"></a>
+
+* Generated markup:
+```html
+<table>
+  <tbody>
+    <tr>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td></td>
+      <td></td>
+    </tr>
+  </tbody>
+</table>
+```
+
+* Toolbar element:
+```html
+<a data-wysihtml5-command="createTable">Table</a>
+<div data-wysihtml5-dialog="createTable" style="display: none;">
+  Rows: <input type="text" data-wysihtml5-dialog-field="rows" /><br/>
+  Cols: <input type="text" data-wysihtml5-dialog-field="cols" /><br/>
+  <a data-wysihtml5-dialog-action="save">OK</a>&nbsp;<a data-wysihtml5-dialog-action="cancel">Cancel</a>
+</div>
+```
+
+* Required parser rules:
+```javascript
+var wysihtml5ParserRules = {
+  tags: {
+    "table": {},
+    "td": {
+        "check_attributes": {
+            "rowspan": "numbers",
+            "colspan": "numbers"
+        }
+    },
+    "tr": {},
+    "tbody": {}
+  }
+};
+```
+
+* Trigger via JavaScript:
+```javascript
+editorInstance.composer.commands.exec("createTable", { rows: 5, cols: 3 });
+```
+
+* "Source code":https://github.com/edicy/wysihtml5/blob/master/src/commands/createTable.js
 
 h2. fontSize <a name="fontSize"></a>
 
@@ -233,7 +289,7 @@ var wysihtml5ParserRules = {
 ```javascript
 editorInstance.composer.commands.exec("fontSize", "large");
 ```
-* "Source code":https://github.com/xing/wysihtml5/blob/master/src/commands/fontSize.js
+* "Source code":https://github.com/edicy/wysihtml5/blob/master/src/commands/fontSize.js
 
 h2. foreColor <a name="foreColor"></a>
 
@@ -282,7 +338,7 @@ var wysihtml5ParserRules = {
 ```javascript
 editorInstance.composer.commands.exec("foreColor", "blue");
 ```
-* "Source code":https://github.com/xing/wysihtml5/blob/master/src/commands/foreColor.js
+* "Source code":https://github.com/edicy/wysihtml5/blob/master/src/commands/foreColor.js
 
 h2. formatBlock <a name="formatBlock"></a>
 
@@ -307,7 +363,7 @@ var wysihtml5ParserRules = {
 ```javascript
 editorInstance.composer.commands.exec("formatBlock", "h1");
 ```
-* "Source code":https://github.com/xing/wysihtml5/blob/master/src/commands/formatBlock.js
+* "Source code":https://github.com/edicy/wysihtml5/blob/master/src/commands/formatBlock.js
 
 h2. formatInline <a name="formatInline"></a>
 
@@ -332,7 +388,7 @@ var wysihtml5ParserRules = {
 ```javascript
 editorInstance.composer.commands.exec("formatInline", "span");
 ```
-* "Source code":https://github.com/xing/wysihtml5/blob/master/src/commands/formatInline.js
+* "Source code":https://github.com/edicy/wysihtml5/blob/master/src/commands/formatInline.js
 
 h2. insertHTML <a name="insertHTML"></a>
 
@@ -346,7 +402,7 @@ _depends on the HTML that can be inserted_
 ```javascript
 editorInstance.composer.commands.exec("insertHTML", "<blockquote>foobar</blockquote>");
 ```
-* "Source code":https://github.com/xing/wysihtml5/blob/master/src/commands/insertHTML.js
+* "Source code":https://github.com/edicy/wysihtml5/blob/master/src/commands/insertHTML.js
 
 h2. insertImage <a name="insertImage"></a>
 
@@ -388,7 +444,7 @@ var wysihtml5ParserRules = {
 ```javascript
 editorInstance.composer.commands.exec("insertImage", { src: "http://url.com/foo.jpg", alt: "this is an image" });
 ```
-* "Source code":https://github.com/xing/wysihtml5/blob/master/src/commands/insertImage.js
+* "Source code":https://github.com/edicy/wysihtml5/blob/master/src/commands/insertImage.js
 
 h2. insertLineBreak <a name="insertLineBreak"></a>
 
@@ -412,7 +468,7 @@ var wysihtml5ParserRules = {
 ```javascript
 editorInstance.composer.commands.exec("insertLineBreak");
 ```
-* "Source code":https://github.com/xing/wysihtml5/blob/master/src/commands/insertLineBreak.js
+* "Source code":https://github.com/edicy/wysihtml5/blob/master/src/commands/insertLineBreak.js
 
 h2. insertOrderedList <a name="insertOrderedList"></a>
 
@@ -437,7 +493,7 @@ var wysihtml5ParserRules = {
 ```javascript
 editorInstance.composer.commands.exec("insertOrderedList");
 ```
-* "Source code":https://github.com/xing/wysihtml5/blob/master/src/commands/insertOrderedList.js
+* "Source code":https://github.com/edicy/wysihtml5/blob/master/src/commands/insertOrderedList.js
 
 h2. insertUnorderedList <a name="insertUnorderedList"></a>
 
@@ -462,7 +518,7 @@ var wysihtml5ParserRules = {
 ```javascript
 editorInstance.composer.commands.exec("insertUnorderedList");
 ```
-* "Source code":https://github.com/xing/wysihtml5/blob/master/src/commands/insertUnorderedList.js
+* "Source code":https://github.com/edicy/wysihtml5/blob/master/src/commands/insertUnorderedList.js
 
 h2. italic <a name="italic"></a>
 
@@ -488,7 +544,7 @@ var wysihtml5ParserRules = {
 ```javascript
 editorInstance.composer.commands.exec("italic");
 ```
-* "Source code":https://github.com/xing/wysihtml5/blob/master/src/commands/italic.js
+* "Source code":https://github.com/edicy/wysihtml5/blob/master/src/commands/italic.js
 
 h2. justifyCenter <a name="justifyCenter"></a>
 
@@ -521,7 +577,7 @@ var wysihtml5ParserRules = {
 ```javascript
 editorInstance.composer.commands.exec("justifyCenter");
 ```
-* "Source code":https://github.com/xing/wysihtml5/blob/master/src/commands/justifyCenter.js
+* "Source code":https://github.com/edicy/wysihtml5/blob/master/src/commands/justifyCenter.js
 
 h2. justifyLeft <a name="justifyLeft"></a>
 
@@ -554,7 +610,7 @@ var wysihtml5ParserRules = {
 ```javascript
 editorInstance.composer.commands.exec("justifyLeft");
 ```
-* "Source code":https://github.com/xing/wysihtml5/blob/master/src/commands/justifyLeft.js
+* "Source code":https://github.com/edicy/wysihtml5/blob/master/src/commands/justifyLeft.js
 
 h2. justifyRight <a name="justifyRight"></a>
 
@@ -587,7 +643,7 @@ var wysihtml5ParserRules = {
 ```javascript
 editorInstance.composer.commands.exec("justifyRight");
 ```
-* "Source code":https://github.com/xing/wysihtml5/blob/master/src/commands/justifyRight.js
+* "Source code":https://github.com/edicy/wysihtml5/blob/master/src/commands/justifyRight.js
 
 h2. underline <a name="underline"></a>
 
@@ -611,4 +667,4 @@ var wysihtml5ParserRules = {
 ```javascript
 editorInstance.composer.commands.exec("underline");
 ```
-* "Source code":https://github.com/xing/wysihtml5/blob/master/src/commands/underline.js
+* "Source code":https://github.com/edicy/wysihtml5/blob/master/src/commands/underline.js
