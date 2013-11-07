@@ -32,7 +32,7 @@ h2. addTableCells <a name="addTableCells"></a>
 
 When a table cell is selected then adds a row or column to table
 
-* If table cells selection is active can be tracked with two following events:
+Whether table cells selection is active can be tracked with following events:
 ```
 editorInstance.on("tableselect", function() {});
 editorInstance.on("tableunselect", function() {});
@@ -242,6 +242,32 @@ editorInstance.composer.commands.exec("createTable", { rows: 5, cols: 3 });
 ```
 
 * "Source code":https://github.com/edicy/wysihtml5/blob/master/src/commands/createTable.js
+
+h2. deleteTableCells <a name="deleteTableCells"></a>
+
+When a table cell is selected then removes a row or column of table
+
+Whether table cells selection is active can be tracked with following events:
+```
+editorInstance.on("tableselect", function() {});
+editorInstance.on("tableunselect", function() {});
+```
+* Toolbar elements:
+```html
+<!-- deletes the row of table containing selected cell -->
+<a data-wysihtml5-command="delereTableCells" data-wysihtml5-command-value="row">delete row</a>
+
+<!-- deletes the column of table  containing selected cell -->
+<a data-wysihtml5-command="delereTableCells" data-wysihtml5-command-value="column">delete column</a>
+```
+
+* Trigger via JavaScript:
+```javascript
+editorInstance.composer.commands.exec("deleteTableCells", "row");
+editorInstance.composer.commands.exec("deleteTableCells", "column");
+```
+
+* "Source code":https://github.com/edicy/wysihtml5/blob/master/src/commands/deleteTableCells.js
 
 h2. fontSize <a name="fontSize"></a>
 
