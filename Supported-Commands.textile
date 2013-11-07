@@ -255,10 +255,10 @@ editorInstance.on("tableunselect", function() {});
 * Toolbar elements:
 ```html
 <!-- deletes the row of table containing selected cell -->
-<a data-wysihtml5-command="delereTableCells" data-wysihtml5-command-value="row">delete row</a>
+<a data-wysihtml5-command="deleteTableCells" data-wysihtml5-command-value="row">delete row</a>
 
 <!-- deletes the column of table  containing selected cell -->
-<a data-wysihtml5-command="delereTableCells" data-wysihtml5-command-value="column">delete column</a>
+<a data-wysihtml5-command="deleteTableCells" data-wysihtml5-command-value="column">delete column</a>
 ```
 
 * Trigger via JavaScript:
