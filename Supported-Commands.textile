@@ -32,7 +32,7 @@ h2. addTableCells <a name="addTableCells"></a>
 
 When a table cell is selected then adds a row or column to table
 
-Whether table cells selection is active can be tracked with following events:
+* Whether table cells selection is active can be tracked with following events:
 ```
 editorInstance.on("tableselect", function() {});
 editorInstance.on("tableunselect", function() {});
@@ -247,7 +247,7 @@ h2. deleteTableCells <a name="deleteTableCells"></a>
 
 When a table cell is selected then removes a row or column of table
 
-Whether table cells selection is active can be tracked with following events:
+* Whether table cells selection is active can be tracked with following events:
 ```
 editorInstance.on("tableselect", function() {});
 editorInstance.on("tableunselect", function() {});
