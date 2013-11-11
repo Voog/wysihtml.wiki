@@ -69,19 +69,16 @@ Sets/unsets text background color with style attribute. Calling allready set bac
 
 * Generated markup:
 ```html
-<span style="background-color:rgba(255,0,0)">text</span>
+<span style="background-color:rgb(255,0,0)">text</span>
 ```
 
 * Toolbar element
 ```html
 <a data-wysihtml5-command="bgColorStyle">BG-Color</a>
 <div data-wysihtml5-dialog="bgColorStyle" style="display: none;">
-  Color: rgb(
-    <input type="text" data-wysihtml5-dialog-field="red" style="width: 30px;" value="0" />,
-    <input type="text" data-wysihtml5-dialog-field="green" style="width: 30px;" value="0" />,
-    <input type="text" data-wysihtml5-dialog-field="blue" style="width: 30px;" value="0" />
-  )<br/>
-  <a data-wysihtml5-dialog-action="save">OK</a>&nbsp;<a data-wysihtml5-dialog-action="cancel">Cancel</a>
+ Color:
+ <input type="text" data-wysihtml5-dialog-field="color" value="rgba(0,0,0,1)" />
+ <a data-wysihtml5-dialog-action="save">OK</a>&nbsp;<a data-wysihtml5-dialog-action="cancel">Cancel</a>
 </div>
 ```
 
@@ -112,11 +109,10 @@ var wysihtml5ParserRules = {
 
 * Trigger via JavaScript:
 ```javascript
-editorInstance.composer.commands.exec("bgColorStyle", {
-  "red": 255,
-  "green": 0,
-  "blue": 0,
-});
+editorInstance.composer.commands.exec("bgColorStyle", "#ABC");
+editorInstance.composer.commands.exec("bgColorStyle", "#ABCDEF");
+editorInstance.composer.commands.exec("bgColorStyle", "rgb(255,0,0)");
+editorInstance.composer.commands.exec("bgColorStyle", "rgba(255,0,0,0.5)");
 ```
 
 * "Source code":https://github.com/edicy/wysihtml5/blob/master/src/commands/bgColorStyle.js
@@ -372,19 +368,18 @@ Sets/unsets text color with style attribute. Calling allready set color value on
 
 * Generated markup:
 ```html
-<span style="color:rgba(255,0,0)">text</span>
+<span style="color:rgb(255,0,0)">text</span>
 ```
 
 * Toolbar element
 ```html
-<a data-wysihtml5-command="foreColorStyle">BG-Color</a>
-<div data-wysihtml5-dialog="foreColorStyle" style="display: none;">
-  Color: rgb(
-    <input type="text" data-wysihtml5-dialog-field="red" style="width: 30px;" value="0" />,
-    <input type="text" data-wysihtml5-dialog-field="green" style="width: 30px;" value="0" />,
-    <input type="text" data-wysihtml5-dialog-field="blue" style="width: 30px;" value="0" />
-  )<br/>
-  <a data-wysihtml5-dialog-action="save">OK</a>&nbsp;<a data-wysihtml5-dialog-action="cancel">Cancel</a>
+<div class="block">
+  <a data-wysihtml5-command="foreColorStyle">Color</a>
+  <div data-wysihtml5-dialog="foreColorStyle" style="display: none;">
+    Color:
+    <input type="text" data-wysihtml5-dialog-field="color" value="rgba(0,0,0,1)" />
+    <a data-wysihtml5-dialog-action="save">OK</a>&nbsp;<a data-wysihtml5-dialog-action="cancel">Cancel</a>
+  </div>
 </div>
 ```
 
@@ -415,11 +410,11 @@ var wysihtml5ParserRules = {
 
 * Trigger via JavaScript:
 ```javascript
-editorInstance.composer.commands.exec("foreColorStyle", {
-  "red": 255,
-  "green": 0,
-  "blue": 0,
-});
+// any of the following will work
+editorInstance.composer.commands.exec("foreColorStyle", "#ABC");
+editorInstance.composer.commands.exec("foreColorStyle", "#ABCDEF");
+editorInstance.composer.commands.exec("foreColorStyle", "rgb(255,0,0)");
+editorInstance.composer.commands.exec("foreColorStyle", "rgba(255,0,0,0.5)");
 ```
 
 * "Source code":https://github.com/edicy/wysihtml5/blob/master/src/commands/foreColorStyle.js
