@@ -9,6 +9,7 @@ Below is a full list of formatting commands supported by wysihtml5.
 * "createTable":#createTable
 * "deleteTableCells":#deleteTableCells
 * "fontSize":#fontSize
+* "fontSizeStyle":#fontSizeStyle
 * "foreColor":#foreColor
 * "foreColorStyle":#foreColorStyle
 * "formatBlock":#formatBlock
@@ -312,6 +313,61 @@ var wysihtml5ParserRules = {
 editorInstance.composer.commands.exec("fontSize", "large");
 ```
 * "Source code":https://github.com/edicy/wysihtml5/blob/master/src/commands/fontSize.js
+
+h2. fontSizeStyle <a name="fontSizeStyle"></a>
+
+Sets/unsets text font size with style attribute. Calling allready set size value on element removes styling.
+
+* Generated markup:
+```html
+<span style="font-size:12px">text</span>
+```
+
+* Toolbar element
+```html
+<a data-wysihtml5-command="fontSizeStyle">Size</a>
+<div data-wysihtml5-dialog="fontSizeStyle" style="display: none;">
+  Size:
+  <input type="text" data-wysihtml5-dialog-field="size" style="width: 60px;" value="" />
+  <a data-wysihtml5-dialog-action="save">OK</a>&nbsp;<a data-wysihtml5-dialog-action="cancel">Cancel</a>
+</div>
+```
+
+* Required parser rules:
+```javascript
+var wysihtml5ParserRules = {
+  "type_definitions": {
+      "text_fontsize_object": {
+          "styles": {
+            "font-size": true
+          }
+      },
+  },
+  
+  tags: {
+    "span": {
+        "one_of_type": {
+            "text_fontsize_object": 1
+        },
+        "keep_styles": {
+            "fontSize": 1
+        },
+        "remove_action": "unwrap"
+    }
+  }
+};
+```
+
+* Trigger via JavaScript:
+```javascript
+editorInstance.composer.commands.exec("fontSizeStyle", "12px");
+editorInstance.composer.commands.exec("fontSizeStyle", "2em");
+
+// getting active style
+editorInstance.composer.commands.statusValue("fontSizeStyle");
+```
+
+* "Source code":https://github.com/edicy/wysihtml5/blob/master/src/commands/fontSizeStyle.js
 
 h2. foreColor <a name="foreColor"></a>
 
