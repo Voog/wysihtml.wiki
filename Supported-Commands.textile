@@ -498,7 +498,15 @@ var wysihtml5ParserRules = {
 ```javascript
 editorInstance.composer.commands.exec("formatBlock", "h1");
 ```
+* Additional options in Javascript:
+Formatblock command takes to additional parameters for adding elements with classes. Class regex is needed for detecting classes active/inactive status and can be adjusted to detect multiple classes.
+Example case in code - "Justify left":https://github.com/edicy/wysihtml5/blob/master/src/commands/justifyLeft.js.
+```javascript
+// editorInstance.composer.commands.exec("formatBlock", tagName, className, classRegex);
+editorInstance.composer.commands.exec("formatBlock", null, "my-class", /my-class/g);
+```
 * "Source code":https://github.com/edicy/wysihtml5/blob/master/src/commands/formatBlock.js
+
 
 h2. formatInline <a name="formatInline"></a>
 
