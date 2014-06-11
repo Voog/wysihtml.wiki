@@ -6,6 +6,7 @@ Below is a full list of formatting commands supported by wysihtml5.
 * "bgColorStyle":#bgColorStyle
 * "bold":#bold
 * "createLink":#createLink
+* "removeLink":#removeLink
 * "createTable":#createTable
 * "deleteTableCells":#deleteTableCells
 * "fontSize":#fontSize
@@ -187,6 +188,15 @@ var wysihtml5ParserRules = {
 editorInstance.composer.commands.exec("createLink", { href: "http://google.com", target: "_blank", rel: "nofollow", text: "Google" });
 ```
 * "Source code":https://github.com/edicy/wysihtml5/blob/master/src/commands/createLink.js
+
+h2. removeLink <a name="removeLink"></a>
+
+* Trigger via JavaScript:
+```javascript
+editorInstance.composer.commands.exec("removeLink");
+```
+
+* "Source code":https://github.com/Edicy/wysihtml5/blob/master/src/commands/removeLink.js
 
 h2. createTable <a name="createTable"></a>
 
