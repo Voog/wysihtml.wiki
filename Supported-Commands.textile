@@ -849,7 +849,7 @@ Calls redo
 
 * Toolbar element:
 ```html
-<a data-wysihtml5-command="undo">redo</a>
+<a data-wysihtml5-command="redo">redo</a>
 ```
 
 * Trigger via JavaScript:
