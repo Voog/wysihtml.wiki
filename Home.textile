@@ -20,7 +20,7 @@ h2. Additional topics
 
 h2. Demos
 
-* "Main site": "http://wysihtml.com"
+* "Main site":"http://wysihtml.com"
 * "Simple demo":http://voog.github.com/wysihtml/examples/simple.html
 * "Advanced demo":http://voog.github.com/wysihtml/examples/advanced.html
 * "Editable GitHub page":http://voog.github.com/wysihtml
