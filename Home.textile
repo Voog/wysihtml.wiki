@@ -1,25 +1,26 @@
-h1. wysihtml5x community wiki
+h1. wysihtml community wiki
 
 h2. Introduction
 
-wysihtml5x is an extended and less strict approach on xing/wysihtml5 open source rich text editor based on HTML5 technology. The code is completely library agnostic: No jQuery, Prototype or similar is required.
+wysihtml is an extended and less strict approach on xing/wysihtml5 open source rich text editor based on HTML5 technology. The code is completely library agnostic: No jQuery, Prototype or similar is required.
 
-* "Getting Started":https://github.com/edicy/wysihtml5/wiki/Getting-Started
-* "Configuration":https://github.com/edicy/wysihtml5/wiki/Configuration
-* "Commands":https://github.com/edicy/wysihtml5/wiki/Supported-Commands
-* "Events":https://github.com/edicy/wysihtml5/wiki/Events
-* "Plugins":https://github.com/edicy/wysihtml5/wiki/Plugins
-* "How to compile, test, and contribute":https://github.com/edicy/wysihtml5/wiki/Contribute
+* "Getting Started":https://github.com/Voog/wysihtml/wiki/Getting-Started
+* "Configuration":https://github.com/Voog/wysihtml/wiki/Configuration
+* "Commands":https://github.com/Voog/wysihtml/wiki/Supported-Commands
+* "Events":https://github.com/Voog/wysihtml/wiki/Events
+* "Plugins":https://github.com/Voog/wysihtml/wiki/Plugins
+* "How to compile, test, and contribute":https://github.com/Voog/wysihtml/wiki/Contribute
 
 h2. Additional topics
 
-* "Step-by-step explanation of progressive enhancement":https://github.com/edicy/wysihtml5/wiki/Progressive-Enhancement
-* "Security in wysihtml5":https://github.com/edicy/wysihtml5/wiki/Security
-* "Neat extras":https://github.com/edicy/wysihtml5/wiki/Neat-Extras
-* "Changelog":https://github.com/edicy/wysihtml5/blob/master/CHANGELOG.textile
+* "Step-by-step explanation of progressive enhancement":https://github.com/Voog/wysihtml/wiki/Progressive-Enhancement
+* "Security in wysihtml5":https://github.com/Voog/wysihtml/wiki/Security
+* "Neat extras":https://github.com/Voog/wysihtml/wiki/Neat-Extras
+* "Changelog":https://github.com/Voog/wysihtml/blob/master/CHANGELOG.textile
 
 h2. Demos
 
-* "Simple demo":http://edicy.github.com/wysihtml5/examples/simple.html
-* "Advanced demo":http://edicy.github.com/wysihtml5/examples/advanced.html
-* "Editable GitHub page":http://edicy.github.com/wysihtml5
+* "Main site": "http://wysihtml.com"
+* "Simple demo":http://voog.github.com/wysihtml/examples/simple.html
+* "Advanced demo":http://voog.github.com/wysihtml/examples/advanced.html
+* "Editable GitHub page":http://voog.github.com/wysihtml
