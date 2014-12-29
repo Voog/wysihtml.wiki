@@ -9,7 +9,7 @@ h2. 1. Include scripts
 <script src="/path-to-wysihtml5/parser_rules/advanced.js"></script>
 ```
 
-* The first script is the minified wysihtml library. It's located in the "dist":https://github.com/xing/wysihtml5/tree/master/dist folder of this repository.* The second script contains the html5 parser rules that are needed for wysihtml in order to create valid and desired markup.
+* The first script is the minified wysihtml library. It's located in the "dist":https://github.com/Voog/wysihtml5/tree/master/dist folder of this repository.* The second script contains the html5 parser rules that are needed for wysihtml in order to create valid and desired markup.
 Either use one of the "existing parser rules sets":https://github.com/Voog/wysihtml/tree/master/parser_rules or create your own.
 Check the "advanced.js parser rules":https://github.com/Voog/wysihtml/blob/master/parser_rules/advanced.js for details.
 
@@ -55,7 +55,7 @@ h2. 3. Create a toolbar
 
 The toolbar contains the formatting options. Make sure the toolbar element has an id and has <code>display: none</code>.
 
-*Please note:* wysihtml5 supports many more formatting commands. Check the "advanced demo":https://github.com/xing/wysihtml5/blob/master/examples/advanced.html or find a full list of "all supported commands here":https://github.com/xing/wysihtml5/wiki/Supported-Commands.
+*Please note:* wysihtml5 supports many more formatting commands. Check the "advanced demo":https://github.com/Voog/wysihtml5/blob/master/examples/advanced.html or find a full list of "all supported commands here":https://github.com/Voog/wysihtml5/wiki/Supported-Commands.
 
 h2. 4. Initialize wysihtml
 
@@ -78,7 +78,7 @@ Browsers use a default style sheet to style elements, so if you use b, i, ul and
 
 But for the colors, we use classes like <code>.wysiwyg-color-fuchsia</code>, and for floats, we use <code>.wysiwyg-float-right</code> or <code>-left</code>. 
 
-See the "CSS of the advanced demo":https://github.com/xing/wysihtml5/blob/master/examples/css/stylesheet.css (see the "whitelist of allowed classes":https://github.com/xing/wysihtml5/blob/master/parser_rules/advanced.js). You can add these classes with the "stylesheets - configuration option":https://github.com/xing/wysihtml5/wiki/Configuration (when you initialize wysihtml5, see above), i.e.
+See the "CSS of the advanced demo":https://github.com/Voog/wysihtml5/blob/master/examples/css/stylesheet.css (see the "whitelist of allowed classes":https://github.com/Voog/wysihtml5/blob/master/parser_rules/advanced.js). You can add these classes with the "stylesheets - configuration option":https://github.com/Voog/wysihtml5/wiki/Configuration (when you initialize wysihtml5, see above), i.e.
 
 <pre><code>stylesheets: ["css/reset.css", "css/editor.css"]</pre></code>
 
