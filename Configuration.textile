@@ -40,8 +40,6 @@ new wysihtml5.Editor("textarea-id", { // Could also pass a DOM node instead of a
     cleanUp:              true,
     // Classname of container that editor should not touch and pass through
     // Pass false to disable 
-    uneditableContainerClassname: "wysihtml5-uneditable-container",
-    // Guess what this does?
-    xingAlert: false
+    uneditableContainerClassname: "wysihtml5-uneditable-container"
 });
 ```
