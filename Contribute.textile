@@ -1,12 +1,12 @@
 h1. Stop complaining, start contributing!
 
 # Fork
+# Make a new branch for the changes (makes a nicer pull requests)
 # Implement your changes
-# Compile
-<pre><code>make</code></pre>
-# Make sure your code works in all supported browsers (Check "README":https://github.com/xing/wysihtml5/#readme)
+<pre><code>grunt</code></pre>
+# Make sure your code works in all supported browsers (Check "README":https://github.com/voog/wysihtml/#readme)
 # Write tests (if possible)
 # Run the tests
-<pre><code>make unittest</code></pre>
+<pre><code>grunt test</code></pre>
 # If tests pass create a "pull request":http://help.github.com/send-pull-requests/ _(please exclude the compiled files)_
 # Receive feedback and praise. *Thanks!*
