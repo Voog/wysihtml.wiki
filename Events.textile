@@ -44,3 +44,4 @@ h2.  List of supported events:
 * *redo:composer* - when the user invokes a redo action (CMD + Y, CMD + SHIFT + Z or via context menu)
 * *beforecommand:composer* - when the user is about to format something via a rich text command
 * *aftercommand:composer* - when the user formatted something via a rich text command
+* *interaction* - When any interaction happens on the rich text or source view
