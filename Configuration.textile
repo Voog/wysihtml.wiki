@@ -15,6 +15,8 @@ new wysihtml5.Editor("textarea-id", { // Could also pass a DOM node instead of a
     showToolbarAfterInit: true,
     // Whether urls, entered by the user should automatically become clickable-links
     autoLink:             true,
+    // Whether tab key should be treated as tab insertion or to skip to next field
+    handleTabKey:         true,
     // Includes table editing events and cell selection tracking 
     handleTables:         true,
     // Object which includes parser rules to apply when html gets inserted via copy & paste
