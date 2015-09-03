@@ -4,6 +4,10 @@ After initiating the editor object `var editor = new wysihtml5.Editor("wysihtml-
 
 Cleans the content of editor
 
+## .destroy()
+
+Unbinds all event handlers from document, making it safe to delete the editable element from DOM.
+
 ## .focus()
 
 Sets focus to editable area.
