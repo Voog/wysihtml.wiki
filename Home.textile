@@ -8,6 +8,7 @@ wysihtml is an extended and less strict approach on xing/wysihtml5 open source r
 * "Configuration":https://github.com/Voog/wysihtml/wiki/Configuration
 * "Commands":https://github.com/Voog/wysihtml/wiki/Supported-Commands
 * "Events":https://github.com/Voog/wysihtml/wiki/Events
+* "Functions":https://github.com/Voog/wysihtml/wiki/Functions
 * "Plugins":https://github.com/Voog/wysihtml/wiki/Plugins
 * "How to compile, test, and contribute":https://github.com/Voog/wysihtml/wiki/Contribute
 
