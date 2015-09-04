@@ -2,7 +2,7 @@ After initiating the editor object `var editor = new wysihtml5.Editor("wysihtml-
 
 ## .cleanUp()
 
-Cleans the content of editor
+Parses and cleans the content of editor
 
 ## .config
 
@@ -11,6 +11,14 @@ Returns current editor configuration parameters
 ## .destroy()
 
 Unbinds all event handlers from document, making it safe to delete the editable element from DOM.
+
+## .disable()
+
+Deactivate editor (make it readonly)
+
+## .enable()
+
+Activate editor disable previously by `.disable()`
 
 ## .focus()
 
@@ -23,6 +31,10 @@ It returns the cleaned HTML content of editor.
     var html = editor.getValue();
 
 Attribute `parse` can be set to `false` to get the uncleaned content from editor. Default is `true`.
+
+## .hasPlaceholderSet()
+
+Returns if content empty placeholder is visible.
 
 ## .isCompatible()
 
