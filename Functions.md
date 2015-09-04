@@ -20,6 +20,10 @@ It returns the cleaned HTML content of editor.
 
 Attribute `parse` can be set to `false` to get the uncleaned content from editor. Default is `true`.
 
+## .isCompatible()
+
+Returns if wysihtml is supported in current browser.
+
 ## .setValue(html, parse)
 
 Sets editor content to given html string.
