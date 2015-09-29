@@ -133,7 +133,7 @@ Object containting class names that wysihtml uses. Default:
 
 ### useLineBreaks
 
-By default wysihtml5 will insert a <br> for line breaks, set this to false to use <p>
+By default wysihtml5 will insert a `<br>` for line breaks, set this to false to use `<p>`
 
 Type: `boolean`, default: `true`
 
