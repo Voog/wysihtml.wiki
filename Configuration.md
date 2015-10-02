@@ -145,6 +145,6 @@ Type: `array` or `string`, default: `[]`
 
 ### placeholderText
 
- Placeholder `string` to use. Defaults to the `placeholder` attribute on the `<textarea>` element or `data-paceholder` attribute on `<div>` element.
+ Placeholder `string` to use. Defaults to the `placeholder` attribute on the `<textarea>` element or `data-placeholder` attribute on `<div>` element.
  
 Type: `string`, default: `undefined`
