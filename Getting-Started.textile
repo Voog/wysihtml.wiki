@@ -9,7 +9,8 @@ h2. 1. Include scripts
 <script src="/path-to-wysihtml5/parser_rules/advanced.js"></script>
 ```
 
-* The first script is the minified wysihtml library. It's located in the "dist":https://github.com/Voog/wysihtml5/tree/master/dist folder of this repository.* The second script contains the html5 parser rules that are needed for wysihtml in order to create valid and desired markup.
+* The first script is the minified wysihtml library. It's located in the "dist":https://github.com/Voog/wysihtml5/tree/master/dist folder of this repository.
+* The second script contains the html5 parser rules that are needed for wysihtml in order to create valid and desired markup.
 Either use one of the "existing parser rules sets":https://github.com/Voog/wysihtml/tree/master/parser_rules or create your own.
 Check the "advanced.js parser rules":https://github.com/Voog/wysihtml/blob/master/parser_rules/advanced.js for details.
 
