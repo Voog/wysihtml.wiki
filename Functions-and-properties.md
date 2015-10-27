@@ -1,8 +1,11 @@
 After initiating the editor object `var editor = new wysihtml5.Editor("wysihtml-textarea");` there are various functions available on the obtained editor object.
 
-## .cleanUp()
+## .cleanUp(rules)
 
-Parses and cleans the content of editor
+Parses and cleans the content of editor. Parameter rules is optional and if omitted uses rules provided at initiation.
+Custom rules parameter can be used for example for cleaning to plain text (using empty parser rules set):
+
+    editor.cleanup({tags: {}});
 
 ## .config
 
