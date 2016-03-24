@@ -82,6 +82,8 @@ Object defining black-list of classes (classes the will be removed if found). Av
 
 ## comments
 
+If set to truthy value (`1` / `true`) then all comment nodes are kept as is.
+
 ## tags
 
 Tag white-list of allowed tag names. Allowed tag names are given as object keys and their values just be objects:
