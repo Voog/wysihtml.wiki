@@ -131,6 +131,12 @@ Object containting class names that wysihtml uses. Default:
       uneditableContainer: "wysihtml5-uneditable-container"
     }
 
+### cleanUp
+
+Sets if senseless <span> elements (empty or without attributes) should be un-wrapped. Webkit browsers are very eager to add all kinds of junk spans around the code just for browsers internal reference. Keeping this value `true` will keep reduce the amount of these spans.
+
+Type: `boolean`, default: `true`
+
 ### useLineBreaks
 
 By default wysihtml5 will insert a `<br>` for line breaks, set this to false to use `<p>`
