@@ -11,10 +11,6 @@ Custom rules parameter can be used for example for cleaning to plain text (using
 
 Returns current editor configuration parameters
 
-## .destroy()
-
-Unbinds all event handlers from document, making it safe to delete the editable element from DOM.
-
 ## .disable()
 
 Deactivate editor (make it readonly)
