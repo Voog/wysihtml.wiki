@@ -2,6 +2,8 @@ h1. Stop complaining, start contributing!
 
 # Fork
 # Make a new branch for the changes (makes a nicer pull requests)
+# Install required dependencies
+<pre><code>npm install; npm install -g grunt</code></pre>
 # Implement your changes
 <pre><code>grunt</code></pre>
 # Make sure your code works in all supported browsers (Check "README":https://github.com/voog/wysihtml/#readme)
