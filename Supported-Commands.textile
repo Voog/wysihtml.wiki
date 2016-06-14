@@ -1,6 +1,6 @@
 h1. Supported Commands
 
-Below is a full list of formatting commands supported by wysihtml5.
+Below is a full list of formatting commands supported by wysihtml.
 
 * "addTableCells":#addTableCells
 * "bgColorStyle":#bgColorStyle
@@ -43,16 +43,16 @@ editorInstance.on("tableunselect", function() {});
 * Toolbar elements:
 ```html
 <!-- adds a row above selected cell -->
-<a data-wysihtml5-command="addTableCells" data-wysihtml5-command-value="above">row-before</a>
+<a data-wysihtml-command="addTableCells" data-wysihtml-command-value="above">row-before</a>
 
 <!-- adds a row below selected cell -->
-<a data-wysihtml5-command="addTableCells" data-wysihtml5-command-value="below">row-after</a>
+<a data-wysihtml-command="addTableCells" data-wysihtml-command-value="below">row-after</a>
 
 <!-- adds a cloumn before selected cell -->
-<a data-wysihtml5-command="addTableCells" data-wysihtml5-command-value="before">col-before</a>
+<a data-wysihtml-command="addTableCells" data-wysihtml-command-value="before">col-before</a>
 
 <!-- adds a cloumn after selected cell -->
-<a data-wysihtml5-command="addTableCells" data-wysihtml5-command-value="after">col-after</a>
+<a data-wysihtml-command="addTableCells" data-wysihtml-command-value="after">col-after</a>
 ```
 
 * Trigger via JavaScript:
@@ -63,7 +63,7 @@ editorInstance.composer.commands.exec("addTableCells", "before");
 editorInstance.composer.commands.exec("addTableCells", "after");
 ```
 
-* "Source code":https://github.com/edicy/wysihtml5/blob/master/src/commands/addTableCells.js
+* "Source code":https://github.com/Voog/wysihtml/blob/master/src/commands/addTableCells.js
 
 h2. bgColorStyle <a name="bgColorStyle"></a>
 
@@ -76,17 +76,17 @@ Sets/unsets text background color with style attribute. Calling allready set bac
 
 * Toolbar element
 ```html
-<a data-wysihtml5-command="bgColorStyle">BG-Color</a>
-<div data-wysihtml5-dialog="bgColorStyle" style="display: none;">
+<a data-wysihtml-command="bgColorStyle">BG-Color</a>
+<div data-wysihtml-dialog="bgColorStyle" style="display: none;">
  Color:
- <input type="text" data-wysihtml5-dialog-field="color" value="rgba(0,0,0,1)" />
- <a data-wysihtml5-dialog-action="save">OK</a>&nbsp;<a data-wysihtml5-dialog-action="cancel">Cancel</a>
+ <input type="text" data-wysihtml-dialog-field="color" value="rgba(0,0,0,1)" />
+ <a data-wysihtml-dialog-action="save">OK</a>&nbsp;<a data-wysihtml-dialog-action="cancel">Cancel</a>
 </div>
 ```
 
 * Required parser rules:
 ```javascript
-var wysihtml5ParserRules = {
+var wysihtmlParserRules = {
   "type_definitions": {
       "text_bg_color_object": {
         "styles": {
@@ -117,7 +117,7 @@ editorInstance.composer.commands.exec("bgColorStyle", "rgb(255,0,0)");
 editorInstance.composer.commands.exec("bgColorStyle", "rgba(255,0,0,0.5)");
 ```
 
-* "Source code":https://github.com/edicy/wysihtml5/blob/master/src/commands/bgColorStyle.js
+* "Source code":https://github.com/Voog/wysihtml/blob/master/src/commands/bgColorStyle.js
 
 h2. bold <a name="bold"></a>
 
@@ -127,11 +127,11 @@ h2. bold <a name="bold"></a>
 ```
 * Toolbar element:
 ```html
-<a data-wysihtml5-command="bold">bold</a>
+<a data-wysihtml-command="bold">bold</a>
 ```
 * Required parser rules:
 ```javascript
-var wysihtml5ParserRules = {
+var wysihtmlParserRules = {
   tags: {
     "b": 1,
     // if you want to turn all <strong> elements into <b> (optional)
@@ -143,7 +143,7 @@ var wysihtml5ParserRules = {
 ```javascript
 editorInstance.composer.commands.exec("bold");
 ```
-* "Source code":https://github.com/edicy/wysihtml5/blob/master/src/commands/bold.js
+* "Source code":https://github.com/Voog/wysihtml/blob/master/src/commands/bold.js
 
 h2. createLink <a name="createLink"></a>
 
@@ -155,21 +155,21 @@ h2. createLink <a name="createLink"></a>
 * Toolbar element:
 ```html
 <!-- User can define the link's href: -->
-<a data-wysihtml5-command="createLink">insert link</a>
-<div data-wysihtml5-dialog="createLink">
+<a data-wysihtml-command="createLink">insert link</a>
+<div data-wysihtml-dialog="createLink">
   <label>
     Link:
-    <input data-wysihtml5-dialog-field="href" value="http://">
+    <input data-wysihtml-dialog-field="href" value="http://">
   </label>
-  <a data-wysihtml5-dialog-action="save">OK</a>
-  <a data-wysihtml5-dialog-action="cancel">Cancel</a>
+  <a data-wysihtml-dialog-action="save">OK</a>
+  <a data-wysihtml-dialog-action="cancel">Cancel</a>
 </div>
 <!-- Pre-defined href -->
-<a data-wysihtml5-command="createLink" data-wysihtml5-command-value="http://www.google.com">insert google link</a>
+<a data-wysihtml-command="createLink" data-wysihtml-command-value="http://www.google.com">insert google link</a>
 ```
 * Required parser rules:
 ```javascript
-var wysihtml5ParserRules = {
+var wysihtmlParserRules = {
   tags: {
     "a": {
       "check_attributes": {
@@ -187,7 +187,7 @@ var wysihtml5ParserRules = {
 ```javascript
 editorInstance.composer.commands.exec("createLink", { href: "http://google.com", target: "_blank", rel: "nofollow", text: "Google" });
 ```
-* "Source code":https://github.com/edicy/wysihtml5/blob/master/src/commands/createLink.js
+* "Source code":https://github.com/Voog/wysihtml/blob/master/src/commands/createLink.js
 
 h2. removeLink <a name="removeLink"></a>
 
@@ -196,7 +196,7 @@ h2. removeLink <a name="removeLink"></a>
 editorInstance.composer.commands.exec("removeLink");
 ```
 
-* "Source code":https://github.com/Edicy/wysihtml5/blob/master/src/commands/removeLink.js
+* "Source code":https://github.com/Voog/wysihtml/blob/master/src/commands/removeLink.js
 
 h2. createTable <a name="createTable"></a>
 
@@ -218,17 +218,17 @@ h2. createTable <a name="createTable"></a>
 
 * Toolbar element:
 ```html
-<a data-wysihtml5-command="createTable">Table</a>
-<div data-wysihtml5-dialog="createTable" style="display: none;">
-  Rows: <input type="text" data-wysihtml5-dialog-field="rows" /><br/>
-  Cols: <input type="text" data-wysihtml5-dialog-field="cols" /><br/>
-  <a data-wysihtml5-dialog-action="save">OK</a>&nbsp;<a data-wysihtml5-dialog-action="cancel">Cancel</a>
+<a data-wysihtml-command="createTable">Table</a>
+<div data-wysihtml-dialog="createTable" style="display: none;">
+  Rows: <input type="text" data-wysihtml-dialog-field="rows" /><br/>
+  Cols: <input type="text" data-wysihtml-dialog-field="cols" /><br/>
+  <a data-wysihtml-dialog-action="save">OK</a>&nbsp;<a data-wysihtml-dialog-action="cancel">Cancel</a>
 </div>
 ```
 
 * Required parser rules:
 ```javascript
-var wysihtml5ParserRules = {
+var wysihtmlParserRules = {
   tags: {
     "table": {},
     "td": {
@@ -248,7 +248,7 @@ var wysihtml5ParserRules = {
 editorInstance.composer.commands.exec("createTable", { rows: 5, cols: 3 });
 ```
 
-* "Source code":https://github.com/edicy/wysihtml5/blob/master/src/commands/createTable.js
+* "Source code":https://github.com/Voog/wysihtml/blob/master/src/commands/createTable.js
 
 h2. deleteTableCells <a name="deleteTableCells"></a>
 
@@ -262,10 +262,10 @@ editorInstance.on("tableunselect", function() {});
 * Toolbar elements:
 ```html
 <!-- deletes the row of table containing selected cell -->
-<a data-wysihtml5-command="deleteTableCells" data-wysihtml5-command-value="row">delete row</a>
+<a data-wysihtml-command="deleteTableCells" data-wysihtml-command-value="row">delete row</a>
 
 <!-- deletes the column of table  containing selected cell -->
-<a data-wysihtml5-command="deleteTableCells" data-wysihtml5-command-value="column">delete column</a>
+<a data-wysihtml-command="deleteTableCells" data-wysihtml-command-value="column">delete column</a>
 ```
 
 * Trigger via JavaScript:
@@ -274,7 +274,7 @@ editorInstance.composer.commands.exec("deleteTableCells", "row");
 editorInstance.composer.commands.exec("deleteTableCells", "column");
 ```
 
-* "Source code":https://github.com/edicy/wysihtml5/blob/master/src/commands/deleteTableCells.js
+* "Source code":https://github.com/Voog/wysihtml/blob/master/src/commands/deleteTableCells.js
 
 h2. fontSize <a name="fontSize"></a>
 
@@ -294,12 +294,12 @@ h2. fontSize <a name="fontSize"></a>
 ```
 * Toolbar elements:
 ```html
-<a data-wysihtml5-command="fontSize" data-wysihtml5-command-value="small">small</a>
-<a data-wysihtml5-command="fontSize" data-wysihtml5-command-value="large">large</a>
+<a data-wysihtml-command="fontSize" data-wysihtml-command-value="small">small</a>
+<a data-wysihtml-command="fontSize" data-wysihtml-command-value="large">large</a>
 ```
 * Required parser rules:
 ```javascript
-var wysihtml5ParserRules = {
+var wysihtmlParserRules = {
   classes: {
     "wysiwyg-font-size-large": 1,
     "wysiwyg-font-size-small": 1
@@ -322,7 +322,7 @@ var wysihtml5ParserRules = {
 ```javascript
 editorInstance.composer.commands.exec("fontSize", "large");
 ```
-* "Source code":https://github.com/edicy/wysihtml5/blob/master/src/commands/fontSize.js
+* "Source code":https://github.com/Voog/wysihtml/blob/master/src/commands/fontSize.js
 
 h2. fontSizeStyle <a name="fontSizeStyle"></a>
 
@@ -335,17 +335,17 @@ Sets/unsets text font size with style attribute. Calling allready set size value
 
 * Toolbar element
 ```html
-<a data-wysihtml5-command="fontSizeStyle">Size</a>
-<div data-wysihtml5-dialog="fontSizeStyle" style="display: none;">
+<a data-wysihtml-command="fontSizeStyle">Size</a>
+<div data-wysihtml-dialog="fontSizeStyle" style="display: none;">
   Size:
-  <input type="text" data-wysihtml5-dialog-field="size" style="width: 60px;" value="" />
-  <a data-wysihtml5-dialog-action="save">OK</a>&nbsp;<a data-wysihtml5-dialog-action="cancel">Cancel</a>
+  <input type="text" data-wysihtml-dialog-field="size" style="width: 60px;" value="" />
+  <a data-wysihtml-dialog-action="save">OK</a>&nbsp;<a data-wysihtml-dialog-action="cancel">Cancel</a>
 </div>
 ```
 
 * Required parser rules:
 ```javascript
-var wysihtml5ParserRules = {
+var wysihtmlParserRules = {
   "type_definitions": {
       "text_fontsize_object": {
           "styles": {
@@ -377,7 +377,7 @@ editorInstance.composer.commands.exec("fontSizeStyle", "2em");
 editorInstance.composer.commands.statusValue("fontSizeStyle");
 ```
 
-* "Source code":https://github.com/edicy/wysihtml5/blob/master/src/commands/fontSizeStyle.js
+* "Source code":https://github.com/Voog/wysihtml/blob/master/src/commands/fontSizeStyle.js
 
 h2. foreColor <a name="foreColor"></a>
 
@@ -393,13 +393,13 @@ h2. foreColor <a name="foreColor"></a>
 ```
 * Toolbar elements:
 ```html
-<a data-wysihtml5-command="foreColor" data-wysihtml5-command-value="red">red</a>
-<a data-wysihtml5-command="foreColor" data-wysihtml5-command-value="green">green</a>
-<a data-wysihtml5-command="foreColor" data-wysihtml5-command-value="blue">blue</a>
+<a data-wysihtml-command="foreColor" data-wysihtml-command-value="red">red</a>
+<a data-wysihtml-command="foreColor" data-wysihtml-command-value="green">green</a>
+<a data-wysihtml-command="foreColor" data-wysihtml-command-value="blue">blue</a>
 ```
 * Required parser rules:
 ```javascript
-var wysihtml5ParserRules = {
+var wysihtmlParserRules = {
   classes: {
     "wysiwyg-color-blue": 1,
     "wysiwyg-color-green": 1,
@@ -426,7 +426,7 @@ var wysihtml5ParserRules = {
 ```javascript
 editorInstance.composer.commands.exec("foreColor", "blue");
 ```
-* "Source code":https://github.com/edicy/wysihtml5/blob/master/src/commands/foreColor.js
+* "Source code":https://github.com/Voog/wysihtml/blob/master/src/commands/foreColor.js
 
 h2. foreColorStyle <a name="foreColorStyle"></a>
 
@@ -440,18 +440,18 @@ Sets/unsets text color with style attribute. Calling allready set color value on
 * Toolbar element
 ```html
 <div class="block">
-  <a data-wysihtml5-command="foreColorStyle">Color</a>
-  <div data-wysihtml5-dialog="foreColorStyle" style="display: none;">
+  <a data-wysihtml-command="foreColorStyle">Color</a>
+  <div data-wysihtml-dialog="foreColorStyle" style="display: none;">
     Color:
-    <input type="text" data-wysihtml5-dialog-field="color" value="rgba(0,0,0,1)" />
-    <a data-wysihtml5-dialog-action="save">OK</a>&nbsp;<a data-wysihtml5-dialog-action="cancel">Cancel</a>
+    <input type="text" data-wysihtml-dialog-field="color" value="rgba(0,0,0,1)" />
+    <a data-wysihtml-dialog-action="save">OK</a>&nbsp;<a data-wysihtml-dialog-action="cancel">Cancel</a>
   </div>
 </div>
 ```
 
 * Required parser rules:
 ```javascript
-var wysihtml5ParserRules = {
+var wysihtmlParserRules = {
   "type_definitions": {
       "text_color_object": {
         "styles": {
@@ -483,7 +483,7 @@ editorInstance.composer.commands.exec("foreColorStyle", "rgb(255,0,0)");
 editorInstance.composer.commands.exec("foreColorStyle", "rgba(255,0,0,0.5)");
 ```
 
-* "Source code":https://github.com/edicy/wysihtml5/blob/master/src/commands/foreColorStyle.js
+* "Source code":https://github.com/Voog/wysihtml/blob/master/src/commands/foreColorStyle.js
 
 h2. formatBlock <a name="formatBlock"></a>
 
@@ -494,11 +494,11 @@ h2. formatBlock <a name="formatBlock"></a>
 ```
 * Toolbar element:
 ```html
-<a data-wysihtml5-command="formatBlock" data-wysihtml5-command-value="h1">heading 1</a>
+<a data-wysihtml-command="formatBlock" data-wysihtml-command-value="h1">heading 1</a>
 ```
 * Required parser rules:
 ```javascript
-var wysihtml5ParserRules = {
+var wysihtmlParserRules = {
   tags: {
     "h1": 1
   }
@@ -510,12 +510,12 @@ editorInstance.composer.commands.exec("formatBlock", "h1");
 ```
 * Additional options in Javascript:
 Formatblock command takes two additional parameters for adding elements with classes. Class regex is needed for detecting classes active/inactive status and can be adjusted to detect multiple classes.
-Example case in code - "Justify left":https://github.com/edicy/wysihtml5/blob/master/src/commands/justifyLeft.js.
+Example case in code - "Justify left":https://github.com/Voog/wysihtml/blob/master/src/commands/justifyLeft.js.
 ```javascript
 // editorInstance.composer.commands.exec("formatBlock", tagName, className, classRegex);
 editorInstance.composer.commands.exec("formatBlock", null, "my-class", /my-class/g);
 ```
-* "Source code":https://github.com/edicy/wysihtml5/blob/master/src/commands/formatBlock.js
+* "Source code":https://github.com/Voog/wysihtml/blob/master/src/commands/formatBlock.js
 
 
 h2. formatInline <a name="formatInline"></a>
@@ -527,11 +527,11 @@ h2. formatInline <a name="formatInline"></a>
 ```
 * Toolbar element:
 ```html
-<a data-wysihtml5-command="formatInline" data-wysihtml5-command-value="span">span</a>
+<a data-wysihtml-command="formatInline" data-wysihtml-command-value="span">span</a>
 ```
 * Required parser rules:
 ```javascript
-var wysihtml5ParserRules = {
+var wysihtmlParserRules = {
   tags: {
     "span": 1
   }
@@ -541,13 +541,13 @@ var wysihtml5ParserRules = {
 ```javascript
 editorInstance.composer.commands.exec("formatInline", "span");
 ```
-* "Source code":https://github.com/edicy/wysihtml5/blob/master/src/commands/formatInline.js
+* "Source code":https://github.com/Voog/wysihtml/blob/master/src/commands/formatInline.js
 
 h2. insertHTML <a name="insertHTML"></a>
 
 * Toolbar element:
 ```html
-<a data-wysihtml5-command="insertHTML" data-wysihtml5-command-value="<blockquote>foobar</blockquote>">insert quote</a>
+<a data-wysihtml-command="insertHTML" data-wysihtml-command-value="<blockquote>foobar</blockquote>">insert quote</a>
 ```
 * Required parser rules:
 _depends on the HTML that can be inserted_
@@ -555,7 +555,7 @@ _depends on the HTML that can be inserted_
 ```javascript
 editorInstance.composer.commands.exec("insertHTML", "<blockquote>foobar</blockquote>");
 ```
-* "Source code":https://github.com/edicy/wysihtml5/blob/master/src/commands/insertHTML.js
+* "Source code":https://github.com/Voog/wysihtml/blob/master/src/commands/insertHTML.js
 
 h2. insertImage <a name="insertImage"></a>
 
@@ -566,21 +566,21 @@ h2. insertImage <a name="insertImage"></a>
 * Toolbar element:
 ```html
 <!-- User can define the image's src: -->
-<a data-wysihtml5-command="insertImage">insert image</a>
-<div data-wysihtml5-dialog="insertImage">
+<a data-wysihtml-command="insertImage">insert image</a>
+<div data-wysihtml-dialog="insertImage">
   <label>
     Image:
-    <input data-wysihtml5-dialog-field="src" value="http://">
+    <input data-wysihtml-dialog-field="src" value="http://">
   </label>
-  <a data-wysihtml5-dialog-action="save">OK</a>
-  <a data-wysihtml5-dialog-action="cancel">Cancel</a>
+  <a data-wysihtml-dialog-action="save">OK</a>
+  <a data-wysihtml-dialog-action="cancel">Cancel</a>
 </div>
 <!-- Pre-defined src -->
-<a data-wysihtml5-command="insertImage" data-wysihtml5-command-value="http://url.com/foo.jpg">insert example image</a>
+<a data-wysihtml-command="insertImage" data-wysihtml-command-value="http://url.com/foo.jpg">insert example image</a>
 ```
 * Required parser rules:
 ```javascript
-var wysihtml5ParserRules = {
+var wysihtmlParserRules = {
   tags: {
     "img": {
         "check_attributes": {
@@ -597,7 +597,7 @@ var wysihtml5ParserRules = {
 ```javascript
 editorInstance.composer.commands.exec("insertImage", { src: "http://url.com/foo.jpg", alt: "this is an image" });
 ```
-* "Source code":https://github.com/edicy/wysihtml5/blob/master/src/commands/insertImage.js
+* "Source code":https://github.com/Voog/wysihtml/blob/master/src/commands/insertImage.js
 
 h2. insertLineBreak <a name="insertLineBreak"></a>
 
@@ -607,11 +607,11 @@ h2. insertLineBreak <a name="insertLineBreak"></a>
 ```
 * Toolbar element:
 ```html
-<a data-wysihtml5-command="insertLineBreak">line break</a>
+<a data-wysihtml-command="insertLineBreak">line break</a>
 ```
 * Required parser rules:
 ```javascript
-var wysihtml5ParserRules = {
+var wysihtmlParserRules = {
   tags: {
     "br": 1
   }
@@ -621,7 +621,7 @@ var wysihtml5ParserRules = {
 ```javascript
 editorInstance.composer.commands.exec("insertLineBreak");
 ```
-* "Source code":https://github.com/edicy/wysihtml5/blob/master/src/commands/insertLineBreak.js
+* "Source code":https://github.com/Voog/wysihtml/blob/master/src/commands/insertLineBreak.js
 
 h2. insertOrderedList <a name="insertOrderedList"></a>
 
@@ -631,11 +631,11 @@ h2. insertOrderedList <a name="insertOrderedList"></a>
 ```
 * Toolbar element:
 ```html
-<a data-wysihtml5-command="insertOrderedList">insert ordered list</a>
+<a data-wysihtml-command="insertOrderedList">insert ordered list</a>
 ```
 * Required parser rules:
 ```javascript
-var wysihtml5ParserRules = {
+var wysihtmlParserRules = {
   tags: {
     "ol": 1,
     "li": 1
@@ -646,7 +646,7 @@ var wysihtml5ParserRules = {
 ```javascript
 editorInstance.composer.commands.exec("insertOrderedList");
 ```
-* "Source code":https://github.com/edicy/wysihtml5/blob/master/src/commands/insertOrderedList.js
+* "Source code":https://github.com/Voog/wysihtml/blob/master/src/commands/insertOrderedList.js
 
 h2. insertUnorderedList <a name="insertUnorderedList"></a>
 
@@ -656,11 +656,11 @@ h2. insertUnorderedList <a name="insertUnorderedList"></a>
 ```
 * Toolbar element:
 ```html
-<a data-wysihtml5-command="insertUnorderedList">insert unordered list</a>
+<a data-wysihtml-command="insertUnorderedList">insert unordered list</a>
 ```
 * Required parser rules:
 ```javascript
-var wysihtml5ParserRules = {
+var wysihtmlParserRules = {
   tags: {
     "ul": 1,
     "li": 1
@@ -671,7 +671,7 @@ var wysihtml5ParserRules = {
 ```javascript
 editorInstance.composer.commands.exec("insertUnorderedList");
 ```
-* "Source code":https://github.com/edicy/wysihtml5/blob/master/src/commands/insertUnorderedList.js
+* "Source code":https://github.com/Voog/wysihtml/blob/master/src/commands/insertUnorderedList.js
 
 h2. italic <a name="italic"></a>
 
@@ -681,11 +681,11 @@ h2. italic <a name="italic"></a>
 ```
 * Toolbar element:
 ```html
-<a data-wysihtml5-command="italic">italic</a>
+<a data-wysihtml-command="italic">italic</a>
 ```
 * Required parser rules:
 ```javascript
-var wysihtml5ParserRules = {
+var wysihtmlParserRules = {
   tags: {
     "i": 1,
     // if you want to turn all <em> elements into <i> (optional)
@@ -697,7 +697,7 @@ var wysihtml5ParserRules = {
 ```javascript
 editorInstance.composer.commands.exec("italic");
 ```
-* "Source code":https://github.com/edicy/wysihtml5/blob/master/src/commands/italic.js
+* "Source code":https://github.com/Voog/wysihtml/blob/master/src/commands/italic.js
 
 h2. justifyCenter <a name="justifyCenter"></a>
 
@@ -707,11 +707,11 @@ h2. justifyCenter <a name="justifyCenter"></a>
 ```
 * Toolbar element:
 ```html
-<a data-wysihtml5-command="justifyCenter">align center</a>
+<a data-wysihtml-command="justifyCenter">align center</a>
 ```
 * Required parser rules:
 ```javascript
-var wysihtml5ParserRules = {
+var wysihtmlParserRules = {
   classes: {
     "wysiwyg-text-align-center": 1
   },
@@ -730,7 +730,7 @@ var wysihtml5ParserRules = {
 ```javascript
 editorInstance.composer.commands.exec("justifyCenter");
 ```
-* "Source code":https://github.com/edicy/wysihtml5/blob/master/src/commands/justifyCenter.js
+* "Source code":https://github.com/Voog/wysihtml/blob/master/src/commands/justifyCenter.js
 
 h2. justifyLeft <a name="justifyLeft"></a>
 
@@ -740,11 +740,11 @@ h2. justifyLeft <a name="justifyLeft"></a>
 ```
 * Toolbar element:
 ```html
-<a data-wysihtml5-command="justifyLeft">align left</a>
+<a data-wysihtml-command="justifyLeft">align left</a>
 ```
 * Required parser rules:
 ```javascript
-var wysihtml5ParserRules = {
+var wysihtmlParserRules = {
   classes: {
     "wysiwyg-text-align-left": 1
   },
@@ -763,7 +763,7 @@ var wysihtml5ParserRules = {
 ```javascript
 editorInstance.composer.commands.exec("justifyLeft");
 ```
-* "Source code":https://github.com/edicy/wysihtml5/blob/master/src/commands/justifyLeft.js
+* "Source code":https://github.com/Voog/wysihtml/blob/master/src/commands/justifyLeft.js
 
 h2. justifyRight <a name="justifyRight"></a>
 
@@ -773,11 +773,11 @@ h2. justifyRight <a name="justifyRight"></a>
 ```
 * Toolbar element:
 ```html
-<a data-wysihtml5-command="justifyRight">align right</a>
+<a data-wysihtml-command="justifyRight">align right</a>
 ```
 * Required parser rules:
 ```javascript
-var wysihtml5ParserRules = {
+var wysihtmlParserRules = {
   classes: {
     "wysiwyg-text-align-right": 1
   },
@@ -796,7 +796,7 @@ var wysihtml5ParserRules = {
 ```javascript
 editorInstance.composer.commands.exec("justifyRight");
 ```
-* "Source code":https://github.com/edicy/wysihtml5/blob/master/src/commands/justifyRight.js
+* "Source code":https://github.com/Voog/wysihtml/blob/master/src/commands/justifyRight.js
 
 h2. mergeTableCells <a name="mergeTableCells"></a>
 
@@ -811,11 +811,11 @@ editorInstance.on("tableunselect", function() {});
 
 * Toolbar element:
 ```html
-<a data-wysihtml5-command="mergeTableCells">Merge</a>
+<a data-wysihtml-command="mergeTableCells">Merge</a>
 ```
 * Required parser rules:
 ```javascript
-var wysihtml5ParserRules = {
+var wysihtmlParserRules = {
   tags: {
     "table": {},
     "td": {
@@ -841,7 +841,7 @@ editorInstance.on("interaction", function() {
   }
 });
 ```
-* "Source code":https://github.com/edicy/wysihtml5/blob/master/src/commands/mergeTableCells.js
+* "Source code":https://github.com/Voog/wysihtml/blob/master/src/commands/mergeTableCells.js
 
 h2. redo <a name="redo"></a>
 
@@ -849,14 +849,14 @@ Calls redo
 
 * Toolbar element:
 ```html
-<a data-wysihtml5-command="redo">redo</a>
+<a data-wysihtml-command="redo">redo</a>
 ```
 
 * Trigger via JavaScript:
 ```javascript
 editorInstance.composer.commands.exec("redo");
 ```
-* "Source code":https://github.com/edicy/wysihtml5/blob/master/src/commands/redo.js
+* "Source code":https://github.com/Voog/wysihtml/blob/master/src/commands/redo.js
 
 h2. underline <a name="underline"></a>
 
@@ -866,11 +866,11 @@ h2. underline <a name="underline"></a>
 ```
 * Toolbar element:
 ```html
-<a data-wysihtml5-command="underline">underline</a>
+<a data-wysihtml-command="underline">underline</a>
 ```
 * Required parser rules:
 ```javascript
-var wysihtml5ParserRules = {
+var wysihtmlParserRules = {
   tags: {
     "u": 1
   }
@@ -880,7 +880,7 @@ var wysihtml5ParserRules = {
 ```javascript
 editorInstance.composer.commands.exec("underline");
 ```
-* "Source code":https://github.com/edicy/wysihtml5/blob/master/src/commands/underline.js
+* "Source code":https://github.com/Voog/wysihtml/blob/master/src/commands/underline.js
 
 h2. undo <a name="undo"></a>
 
@@ -888,11 +888,11 @@ Calls undo
 
 * Toolbar element:
 ```html
-<a data-wysihtml5-command="undo">undo</a>
+<a data-wysihtml-command="undo">undo</a>
 ```
 
 * Trigger via JavaScript:
 ```javascript
 editorInstance.composer.commands.exec("undo");
 ```
-* "Source code":https://github.com/edicy/wysihtml5/blob/master/src/commands/undo.js
+* "Source code":https://github.com/Voog/wysihtml/blob/master/src/commands/undo.js
