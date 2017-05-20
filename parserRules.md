@@ -41,7 +41,7 @@ Attribute key has a special character `*`, allowing matches for attributes begin
         // Allows something like "/foobar.jpg", "http://google.com" for "href" attribute
         "href":  "src",
         
-        // Qllows something like "mailto:bert@foo.com", "http://google.com", "/foobar.jpg", "#test", "tel:1234" for "href" attribute
+        // Allows something like "mailto:bert@foo.com", "http://google.com", "/foobar.jpg", "#test", "tel:1234" for "href" attribute
         "href":  "href",
         
         // Strips unwanted characters. If the attribute is not set, then it gets set
